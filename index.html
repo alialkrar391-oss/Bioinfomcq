@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Comprehensive Bioinfo Quiz: Primers | Phylogenetics | Gene Prediction</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f0f7fc;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 2rem 1.5rem;
+            color: #1a2c3e;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.15);
+            overflow: hidden;
+            padding: 2rem 2rem 2rem 2rem;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0b5e7e, #1b8cba);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .sub {
+            text-align: center;
+            color: #2c6979;
+            border-bottom: 2px solid #cbe4f0;
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .score-panel {
+            background: #e3f0f5;
+            border-radius: 3rem;
+            padding: 0.75rem 1.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .score-box {
+            background: #0b5e7e;
+            color: white;
+            padding: 0.4rem 1.2rem;
+            border-radius: 2rem;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+        }
+
+        .question-card {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            border: 1px solid #dceef5;
+            margin-bottom: 1.8rem;
+            padding: 1.5rem 1.8rem;
+            transition: all 0.2s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        .question-card:hover {
+            border-color: #9cc9dc;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+        }
+
+        .q-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            color: #0a4b63;
+            padding-right: 0.5rem;
+            border-right: 4px solid #2d9cdb;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+            padding-right: 0.8rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            cursor: pointer;
+            background: #f9fdfe;
+            padding: 0.6rem 1rem;
+            border-radius: 1.2rem;
+            transition: background 0.2s;
+            border: 1px solid #e2eff5;
+        }
+
+        .option:hover {
+            background: #eef5f9;
+        }
+
+        input[type="radio"] {
+            width: 1.2rem;
+            height: 1.2rem;
+            accent-color: #1b8cba;
+            cursor: pointer;
+        }
+
+        .option label {
+            font-size: 1rem;
+            cursor: pointer;
+            flex: 1;
+            color: #1e2f3a;
+        }
+
+        .btn-submit {
+            background: #1b8cba;
+            color: white;
+            font-weight: bold;
+            border: none;
+            padding: 0.9rem 2rem;
+            font-size: 1.2rem;
+            border-radius: 3rem;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 1.2rem;
+            transition: 0.2s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .btn-submit:hover {
+            background: #0f6c91;
+            transform: scale(0.98);
+        }
+
+        .result-area {
+            margin-top: 2rem;
+            background: #eef3f7;
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: #155f7c;
+            transition: 0.2s;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: #6c8d9b;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border-color: #d0e4ed;
+        }
+
+        @media (max-width: 650px) {
+            .container {
+                padding: 1.2rem;
+            }
+            .question-card {
+                padding: 1rem;
+            }
+            .q-text {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🧬 Bioinformatics Master Quiz</h1>
+    <div class="sub">📘 Primer Design · 🌳 Phylogenetic Trees · 🧬 Gene Prediction</div>
+
+    <div class="score-panel">
+        <span>📋 Total questions: <strong id="totalCount">0</strong></span>
+        <span>✅ Your score: <span class="score-box" id="scoreDisplay">0</span></span>
+    </div>
+
+    <form id="quizForm">
+        <div id="questionsContainer"></div>
+        <button type="button" class="btn-submit" id="submitBtn">✔ Submit answers & see score</button>
+    </form>
+    <div id="resultMessage" class="result-area"></div>
+    <footer>⚠️ Note: Answers cannot be corrected by student. Scoring shows total correct points. Based on provided course materials.</footer>
+</div>
+
+<script>
+    // ---------- MCQ DATABASE (based on the PDFs: primer design, phylogenetics, gene prediction) ----------
+    const questions = [
+        // PRIMER DESIGN (slides 1-13)
+        { text: "What is the optimal length range for a standard PCR primer according to the material?", options: ["10-15 bp", "18-24 bp", "25-35 bp", "5-12 bp"], correct: 1 },
+        { text: "The Melting Temperature (Tm) is defined as the temperature at which:", options: ["DNA polymerase denatures", "50% of primer-template duplex dissociates", "GC content becomes 50%", "Primer binds to genomic DNA only"], correct: 1 },
+        { text: "Which formula is mentioned for estimating Tm of short primers (14-20 bp)?", options: ["Tm = 4×(A+T) + 2×(G+C)", "Tm = 2×(A+T) + 4×(G+C)", "Tm = (A+T)×2 + (G+C)×3", "Tm = 64.9 + 41×(G+C)/length"], correct: 1 },
+        { text: "What is a 'GC clamp' in primer design?", options: ["Having 1–3 G or C bases within last 5 nucleotides of 3' end", "GC content above 80%", "Avoiding G and C completely", "Clamping the primer at 5' end with GC rich tail"], correct: 0 },
+        { text: "Which secondary structure is formed by intra-molecular interaction where a primer folds and binds to itself?", options: ["Primer dimer", "Cross-dimer", "Hairpin", "G-quadruplex"], correct: 2 },
+        { text: "What does runs of identical bases (e.g., AAAAA) longer than 4 cause?", options: ["Increased specificity", "Polymerase slippage & indels", "Higher Tm only", "Perfect GC clamp"], correct: 1 },
+        { text: "Which bioinformatics tool integrates Primer3 with BLAST to check off-target binding?", options: ["OligoAnalyzer", "Primer-BLAST", "NetPrimer", "FastPCR"], correct: 1 },
+        { text: "What is the recommended maximum Tm difference between forward and reverse primers?", options: ["5°C", "2°C", "10°C", "0.5°C"], correct: 1 },
+        { text: "Degenerate primers are used when:", options: ["The target sequence is exactly known", "The target DNA sequence is unknown but homologous protein known", "Only RNA template is available", "The PCR product is very long"], correct: 1 },
+        // PHYLOGENETIC TREES (slides concepts, distance, ML, parsimony, bootstrap)
+        { text: "In a phylogenetic tree, what does a 'node' represent?", options: ["A branch length", "A common ancestor or terminal taxon", "Only the root", "Genetic distance only"], correct: 1 },
+        { text: "Which type of phylogenetic tree has branch lengths proportional to the amount of evolutionary change (substitutions per site)?", options: ["Cladogram", "Phylogram", "Chronogram", "Unrooted tree"], correct: 1 },
+        { text: "The 'Q matrix' correction is used in which distance-based method to avoid star topology artifact?", options: ["UPGMA", "Maximum Parsimony", "Neighbor-Joining", "Bayesian Inference"], correct: 2 },
+        { text: "Which algorithm does NOT assume a molecular clock and is very fast O(n³) for large datasets?", options: ["UPGMA", "Neighbor-Joining", "Maximum Likelihood", "MrBayes"], correct: 1 },
+        { text: "Parsimony-informative sites are those that:", options: ["Are constant in all taxa", "Have at least two different character states each present in at least two taxa", "Contain only gaps", "Have one state in only one taxon"], correct: 1 },
+        { text: "In Maximum Likelihood phylogenetics, which method is used to evaluate statistical support for clades?", options: ["Bootstrap resampling", "Distance matrix only", "Quartet puzzling", "Parsimony ratchet"], correct: 0 },
+        { text: "Which program is mentioned as gold standard for Bayesian phylogenetic inference with MCMC?", options: ["RAxML-NG", "IQ-TREE", "MrBayes", "FastTree"], correct: 2 },
+        { text: "What is the typical bootstrap support threshold considered supportive in phylogenetic trees according to the slides?", options: [">95%", "≥70–75%", "Exactly 100%", "≥50%"], correct: 1 },
+        { text: "The posterior probability in Bayesian inference is proportional to:", options: ["Likelihood × Prior", "Distance × Parsimony", "Bootstrap only", "Tree length only"], correct: 0 },
+        // GENE PREDICTION (slides 1-12)
+        { text: "Which codon is the start codon that marks translation initiation in gene prediction?", options: ["TAA", "ATG", "TAG", "TGA"], correct: 1 },
+        { text: "Ab initio gene prediction methods rely on:", options: ["Comparison with known genes", "Statistical models & Hidden Markov Models (HMMs)", "Only RNA-seq data", "Crystal structures"], correct: 1 },
+        { text: "Which tool is an example of homology-based gene prediction?", options: ["GENSCAN", "AUGUSTUS", "BLAST", "Hidden Markov Model"], correct: 2 },
+        { text: "Hybrid methods for gene prediction combine:", options: ["Homology and Ab initio approaches", "Only experimental data", "Only protein mass spec", "CpG islands only"], correct: 0 },
+        { text: "What is a major limitation of homology-based gene prediction?", options: ["Cannot detect novel genes without known homologs", "Too slow for bacterial genomes", "Requires HMM training", "Only detects promoters"], correct: 0 },
+        { text: "Which biological signals guide computational gene prediction?", options: ["Start codons, stop codons, promoter regions", "Telomeres only", "Ribosomal binding sites only", "Poly-A tail signals"], correct: 0 },
+        { text: "GENSCAN and AUGUSTUS are examples of which type of gene prediction method?", options: ["Homology-based", "Ab initio (statistical/HMM)", "Comparative genomics only", "Metagenomic"], correct: 1 },
+        { text: "Why are introns removed during RNA processing? They are:", options: ["Coding regions", "Non-coding intervening sequences", "Start signals", "Promoter elements"], correct: 1 },
+        // additional phylogenetic details: UPGMA, root, ultrametric
+        { text: "An ultrametric tree implies:", options: ["All tips are equidistant from the root (molecular clock)", "Branch lengths equal substitutions", "Unrooted topology", "Only parsimony informative"], correct: 0 },
+        { text: "Which software is recommended for extremely fast approximate ML on very large alignments (>10k taxa)?", options: ["MrBayes", "FastTree", "TNT", "BEAST2"], correct: 1 },
+        { text: "The Gibbs free energy (ΔG) for primer secondary structures: more negative values indicate:", options: ["Less stable structure", "More stable problematic structure", "No effect", "Optimal clamping"], correct: 1 }
+    ];
+
+    // validate total count
+    const total = questions.length;
+    document.getElementById("totalCount").innerText = total;
+
+    let answersState = new Array(total).fill(null);   // store selected option index (0..n-1)
+
+    // Render all questions dynamically
+    const container = document.getElementById("questionsContainer");
+    function renderQuestions() {
+        container.innerHTML = "";
+        questions.forEach((q, idx) => {
+            const card = document.createElement("div");
+            card.className = "question-card";
+            card.setAttribute("data-qid", idx);
+            
+            const qText = document.createElement("div");
+            qText.className = "q-text";
+            qText.innerText = `${idx+1}. ${q.text}`;
+            card.appendChild(qText);
+            
+            const optionsDiv = document.createElement("div");
+            optionsDiv.className = "options";
+            
+            q.options.forEach((opt, optIdx) => {
+                const optWrapper = document.createElement("div");
+                optWrapper.className = "option";
+                const radio = document.createElement("input");
+                radio.type = "radio";
+                radio.name = `q${idx}`;
+                radio.value = optIdx;
+                radio.id = `q${idx}_opt${optIdx}`;
+                // if previously selected, check it
+                if (answersState[idx] === optIdx) radio.checked = true;
+                
+                radio.addEventListener("change", (function(qIdx, oIdx) {
+                    return function(e) {
+                        if (e.target.checked) {
+                            answersState[qIdx] = oIdx;
+                        }
+                    };
+                })(idx, optIdx));
+                
+                const label = document.createElement("label");
+                label.htmlFor = `q${idx}_opt${optIdx}`;
+                label.innerText = opt;
+                optWrapper.appendChild(radio);
+                optWrapper.appendChild(label);
+                optionsDiv.appendChild(optWrapper);
+            });
+            card.appendChild(optionsDiv);
+            container.appendChild(card);
+        });
+    }
+    
+    renderQuestions();
+    
+    // scoring function: compute correct answers
+    function computeScore() {
+        let correctCount = 0;
+        for (let i = 0; i < total; i++) {
+            const userChoice = answersState[i];
+            if (userChoice !== null && userChoice === questions[i].correct) {
+                correctCount++;
+            }
+        }
+        return correctCount;
+    }
+    
+    // display score without revealing correct/incorrect details (no correction ability)
+    const submitBtn = document.getElementById("submitBtn");
+    const resultDiv = document.getElementById("resultMessage");
+    const scoreSpan = document.getElementById("scoreDisplay");
+    
+    function updateScoreDisplay() {
+        const score = computeScore();
+        scoreSpan.innerText = `${score} / ${total}`;
+        resultDiv.innerHTML = `🎯 You answered ${score} out of ${total} correctly. <br> 📌 Review the materials to improve. No individual corrections shown.`;
+        // re-run highlight nothing else (no correction)
+    }
+    
+    submitBtn.addEventListener("click", () => {
+        // optionally ensure that any radio selection is synchronized from DOM just in case:
+        // manually sync answers from current radio selections (extra safe)
+        for (let i = 0; i < total; i++) {
+            const radios = document.getElementsByName(`q${i}`);
+            let selectedVal = null;
+            for (let j = 0; j < radios.length; j++) {
+                if (radios[j].checked) {
+                    selectedVal = parseInt(radios[j].value);
+                    break;
+                }
+            }
+            answersState[i] = selectedVal;
+        }
+        updateScoreDisplay();
+    });
+    
+    // initial score display 0/total
+    scoreSpan.innerText = `0 / ${total}`;
+    resultDiv.innerHTML = "⚡ Submit your answers to see total correct score. Correct answers are not displayed independently.";
+    
+    // optional: save attempt consistency, but no answer correction.
+    // to guarantee no student can directly see right/wrong per question, we do NOT add any highlight or check marks.
+    // The scoring is overall sum only.
+</script>
+</body>
+</html>
